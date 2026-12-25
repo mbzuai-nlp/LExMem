@@ -1,0 +1,24 @@
+Generate exactly one question about nodes of target_type.
+
+{{INPUT_JSON}}
+
+focus_nodes contains all nodes of this type. Prefer questions where the answer depends on distinguishing among several same-type nodes, especially when they represent alternatives, revisions, competing measurements, condition changes, or later corrections. Avoid asking the respondent to explain, elaborate on, or justify an answer. Use full_graph to check context and later updates; avoid questions already answered by a single node.
+
+- Ask one clear question in English, ending with exactly one question mark. Ask only one substantive question: do not combine multiple requests or stack subquestions, even under a single question mark. Do not reveal the answer or mention node IDs in the question. 
+- Preserve relevant time, versions, conditions, and units. Keep the reference answer aligned with what the question asks; include needed qualifiers without adding background facts.
+- Express each answer item as a short entity, value, status, or phrase. Separate independently scorable facts without expanding them into explanations.
+- Use named_slots for distinct fields or unordered_set for list items. answer, answer_keywords, and evidence_node_ids must share keys; canonical must equal the answer, and aliases must be equivalent.
+- Cite supporting node IDs for each answer item. The question must be supported by the graph. Return exactly one item in questions, or an empty array if no supported question is possible.
+
+If no supported question meets these rules, return {"questions": []}.
+
+Return JSON only:
+{
+  "questions": [{
+    "question": "... ?",
+    "answer_mode": "named_slots or unordered_set",
+    "answer": {"slot_name": "short value"},
+    "answer_keywords": {"slot_name": {"canonical": "short value", "aliases": []}},
+    "evidence_node_ids": {"slot_name": ["node ID"]}
+  }]
+}
